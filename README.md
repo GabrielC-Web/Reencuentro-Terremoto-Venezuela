@@ -1,86 +1,68 @@
 # Reencuentros Venezuela
 
-Plataforma humanitaria para centralizar **reportes y búsquedas de personas y mascotas** tras el terremoto de Venezuela (junio 2026).
+Plataforma humanitaria para centralizar **reportes y búsquedas de personas y
+mascotas** tras el terremoto de Venezuela (junio 2026).
 
-> Frontend de demostración con **datos completamente mockeados** (sin backend ni llamadas reales a API).
+> ⚠️ **Estado actual: frontend de demostración.** Hoy todos los datos son
+> **ficticios** (viven en archivos `.ts`) y el login está **simulado**. Hay
+> dependencias instaladas (Supabase, Leaflet, Serwist…) que **aún no están
+> conectadas** — son andamiaje para el futuro. Ver
+> [docs/07-roadmap-integraciones.md](docs/07-roadmap-integraciones.md).
 
-## Stack
-
-- **Next.js 16** (App Router) + **React 19**
-- **TypeScript**
-- **Tailwind CSS v4** (tokens de color en `globals.css` vía `@theme`)
-- **lucide-react** (íconos)
-- i18n ligero basado en un diccionario `es.json` (español como único locale, con estructura lista para agregar más)
-
-## Requisitos
-
-- Node.js 18.18+ (recomendado 20+)
-- npm
-
-## Instalación y ejecución
+## Inicio rápido
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
 ```
 
-Otros comandos:
+Otros comandos: `npm run build` · `npm run start` · `npm run lint`
+Requisitos: Node.js 18.18+ (recomendado 20+).
 
-```bash
-npm run build    # build de producción
-npm run start    # servir el build
-npm run lint     # eslint
-```
+## Stack
 
-## Estructura del proyecto
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 ·
+lucide-react · i18n ligero basado en diccionario (`es.json`).
+
+## 📚 Documentación
+
+Este proyecto fue construido para **ser continuado por otras personas** (cambiar
+el modelo de datos, integrar login, re-estilar…). La documentación vive en
+[`docs/`](docs/) y explica cómo alterar cada pieza:
+
+| Doc | ¿Cuándo leerlo? |
+| --- | --- |
+| [01 · Arquitectura](docs/01-arquitectura.md) | Empieza aquí. Cómo está armado y dónde vive cada cosa. |
+| [02 · Modelo de datos](docs/02-modelo-de-datos.md) | Cambiar campos, estados, categorías; protección de menores. |
+| [03 · Auth y login](docs/03-auth-y-login.md) | Conectar el login real (Supabase / Google). |
+| [04 · Estilos y tema](docs/04-estilos-y-tema.md) | Cambiar colores, fuente, redondeos. |
+| [05 · Textos e i18n](docs/05-i18n-y-textos.md) | Editar cualquier texto; agregar idiomas. |
+| [06 · Componentes](docs/06-componentes-ui.md) | Catálogo de piezas de UI reutilizables. |
+| [07 · Roadmap e integraciones](docs/07-roadmap-integraciones.md) | Lo instalado pero aún no conectado. |
+| [CONTRIBUTING](docs/CONTRIBUTING.md) | **Trabajar en equipo** + tabla "quiero cambiar X → ve aquí". |
+
+¿Vas a cambiar algo concreto? Salta directo a la tabla
+[**"Quiero cambiar X"**](docs/CONTRIBUTING.md#quiero-cambiar-x--ve-a-aquí).
+
+## Estructura del proyecto (resumen)
 
 ```
 src/
-  app/
-    layout.tsx             # Layout raíz (fuente Inter, navbar global)
-    page.tsx               # Home
-    globals.css            # Paleta de colores y estilos base
-    reportar/page.tsx      # Formulario de reporte (con AuthGate)
-    buscar/page.tsx        # Búsqueda con filtros (client-side)
-    buscar/[id]/page.tsx   # Detalle de un caso (params async)
-    biblioteca/page.tsx    # Biblioteca de recursos (tabs)
-  components/
-    layout/                # TopBar, BottomNavbar
-    ui/                    # Badge, Button, Card, Input, Select, Textarea, Alert
-    home/                  # HeroSection, QuickStats, RecentCases
-    reportar/              # ReportForm, AuthGate
-    buscar/                # SearchBar, FilterBar, ResultsGrid, CaseCard,
-                           # CaseDetail, MinorRestrictionGate
-    biblioteca/            # ResourceSection, ResourceCard
-  lib/
-    i18n/                  # es.json (todas las strings) + config.ts
-    mock/                  # cases.ts, library.ts (datos ficticios)
-    types/                 # tipos del dominio
-    case-display.ts        # mapeo de estado/categoría a etiquetas y colores
-    utils.ts               # cn(), formatDate()
+  app/         Rutas (App Router): home, buscar, reportar, biblioteca, perfil
+  components/  UI agrupada por función (layout, ui, home, buscar, reportar, biblioteca)
+  lib/         Datos y lógica: types, mock, i18n, case-display, utils
 ```
 
-## Notas de diseño
+Mapa detallado en [docs/01-arquitectura.md](docs/01-arquitectura.md).
 
-- **Tema oscuro** con acento índigo→violeta. Los colores se exponen como
-  utilidades de Tailwind (`bg-surface`, `text-muted`, `border-line`, etc.)
-  desde el bloque `@theme` en `globals.css`.
-- **Server Components por defecto**; `"use client"` solo donde hay
-  interactividad (filtros, formularios, modal de login, tabs).
-- **Navegación**: barra inferior fija en móvil y barra lateral discreta en
-  escritorio.
+## Convenciones que debes conocer
 
-## Protección de menores
-
-Las fichas de menores de edad (`isMinor: true`) **nunca** muestran nombre ni
-foto en alta resolución. El detalle exige verificación de identidad
-(`MinorRestrictionGate`) y **no** revela los datos de contacto del reportante.
-
-## i18n
-
-Todas las cadenas visibles viven en `src/lib/i18n/es.json` y se consumen vía
-`import { dict } from "@/lib/i18n/config"`. Para agregar un idioma, añade el
-archivo de traducción y regístralo en `config.ts`.
+- **Textos** solo en `src/lib/i18n/es.json` — nunca escritos a mano en componentes.
+- **Colores** solo vía tokens del tema en `src/app/globals.css` — nunca hex crudos.
+- **Server Components por defecto**; `"use client"` solo donde hay interactividad.
+- **Next.js 16 difiere de versiones previas** — lee la guía en
+  `node_modules/next/dist/docs/` antes de escribir código nuevo de Next (ver
+  [`AGENTS.md`](AGENTS.md)).
 
 ## Aclaración
 
