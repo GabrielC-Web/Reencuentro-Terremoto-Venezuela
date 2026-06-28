@@ -52,7 +52,7 @@ export default function BottomNavbar() {
               href={item.href}
               className="flex flex-col items-center gap-1 text-xs font-medium text-muted"
             >
-              <span className="flex size-12 items-center justify-center rounded-full bg-gradient-to-br from-accent to-accent-2 text-white shadow-lg shadow-accent/30">
+              <span className="flex size-12 items-center justify-center rounded-full bg-gradient-to-br from-danger to-pink text-white shadow-lg shadow-danger/30">
                 <Icon className="size-6" />
               </span>
               <span className={cn(active && "text-fg")}>{item.label}</span>

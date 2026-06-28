@@ -6,15 +6,16 @@
  * such as `bg-surface`, `text-muted`, `border-line`, `text-accent`, etc.
  */
 @theme {
-  /* Surfaces */
-  --color-bg: #0d1117;
-  --color-surface: #161b22;
-  --color-surface-2: #1c2128;
-  --color-line: #30363d;
+  /* Surfaces — deep navy, blue-tinted */
+  --color-bg: #0a0e1a;
+  --color-surface: #141b2d;
+  --color-surface-2: #10182a;
+  --color-line: #232d44;
 
-  /* Accents */
-  --color-accent: #6366f1;
+  /* Accents — blue → violet gradient */
+  --color-accent: #4f76ff;
   --color-accent-2: #8b5cf6;
+  --color-pink: #ec4899;
   --color-info: #3b82f6;
 
   /* Semantic states */
@@ -23,16 +24,16 @@
   --color-warning: #f59e0b;
 
   /* Text */
-  --color-fg: #f0f6fc;
-  --color-muted: #8b949e;
-  --color-faint: #484f58;
+  --color-fg: #f4f7fb;
+  --color-muted: #8a95ac;
+  --color-faint: #4a5570;
 
   /* Typography */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  /* Radii */
-  --radius-card: 12px;
-  --radius-control: 8px;
+  /* Radii — rounder, to match the reference */
+  --radius-card: 16px;
+  --radius-control: 12px;
 }
 
 html {
@@ -42,6 +43,13 @@ html {
 
 body {
   background-color: var(--color-bg);
+  /* Subtle indigo glow near the top for depth, like the reference. */
+  background-image: radial-gradient(
+    120% 60% at 50% -10%,
+    rgba(79, 118, 255, 0.12),
+    transparent 60%
+  );
+  background-attachment: fixed;
   color: var(--color-fg);
   font-family: var(--font-sans);
   font-size: 16px;
