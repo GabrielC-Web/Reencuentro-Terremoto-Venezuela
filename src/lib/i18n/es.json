@@ -1,0 +1,147 @@
+{
+  "app": {
+    "name": "Reencuentros Venezuela",
+    "tagline": "Juntos te encontramos"
+  },
+  "nav": {
+    "home": "Inicio",
+    "search": "Buscar",
+    "report": "Reportar",
+    "library": "Biblioteca"
+  },
+  "common": {
+    "back": "Volver",
+    "backHome": "Volver al inicio",
+    "loading": "Cargando...",
+    "optional": "opcional",
+    "required": "obligatorio",
+    "notifications": "Notificaciones",
+    "reportedOn": "Reportado el",
+    "lastSeen": "Visto por última vez en",
+    "approximateAge": "Edad aproximada",
+    "approximateDate": "Fecha aproximada"
+  },
+  "category": {
+    "adult": "Persona adulta",
+    "elder": "Adulto mayor",
+    "minor": "Menor de edad",
+    "pet": "Mascota"
+  },
+  "status": {
+    "searching": "En búsqueda",
+    "found_alive": "Encontrado vivo",
+    "found_deceased": "Encontrado sin vida",
+    "in_shelter": "En albergue",
+    "in_hospital": "En hospital"
+  },
+  "resourceType": {
+    "shelter": "Albergue",
+    "supply_center": "Centro de insumos",
+    "hospital": "Centro médico",
+    "connectivity": "Punto de conectividad",
+    "search_center": "Centro de búsqueda"
+  },
+  "home": {
+    "heroTitle": "Juntos te encontramos",
+    "heroSubtitle": "Centralizamos reportes y búsquedas de personas y mascotas tras el terremoto. Reúne pistas, comparte y reencuéntrate.",
+    "heroCta": "Buscar persona",
+    "statsActive": "casos activos",
+    "statsReunited": "reencontrados",
+    "statsToday": "reportes hoy",
+    "recentTitle": "Casos recientes",
+    "recentSubtitle": "Los últimos reportes registrados en la plataforma.",
+    "viewAll": "Ver todos"
+  },
+  "report": {
+    "title": "Reportar un caso",
+    "auth": {
+      "title": "Inicia sesión para reportar",
+      "message": "Para reportar un caso necesitas iniciar sesión. Esto protege la integridad de los reportes.",
+      "google": "Iniciar sesión con Google",
+      "cancel": "Cancelar"
+    },
+    "session": "Sesión",
+    "sectionWhat": "¿Qué deseas reportar?",
+    "categoryLabel": "Categoría",
+    "minorNotice": "Los datos de menores de edad tienen protección especial y acceso restringido.",
+    "sectionMedia": "Multimedia",
+    "uploadButton": "Subir foto o video",
+    "uploadHint": "JPG, PNG, MP4 — máx. 5MB",
+    "removeFile": "Quitar archivo",
+    "sectionBasic": "Información básica",
+    "nameLabel": "Nombre completo",
+    "nameLabelMinor": "Descripción general (no incluir nombre)",
+    "namePlaceholder": "Ej: María González",
+    "namePlaceholderMinor": "Ej: niña de cabello castaño, vestía suéter rojo",
+    "ageLabel": "Edad aproximada",
+    "agePlaceholder": "Ej: 65-70 años",
+    "locationLabel": "Último lugar donde fue visto/a",
+    "locationPlaceholder": "Ej: Caracas, sector La Florida",
+    "idLabel": "Número de identificación",
+    "idPlaceholder": "Cédula o pasaporte si se conoce",
+    "physicalLabel": "Descripción física",
+    "physicalPlaceholder": "Estatura, complexión, color de cabello, ropa que llevaba...",
+    "marksLabel": "Señas particulares",
+    "marksPlaceholder": "Lunares, cicatrices, tatuajes, marcas de nacimiento...",
+    "sectionReporter": "Quién reporta",
+    "reporterNameLabel": "Tu nombre completo",
+    "reporterNamePlaceholder": "Ej: Karla Martínez",
+    "reporterContactLabel": "Tu número de contacto",
+    "reporterContactPlaceholder": "+58...",
+    "reporterRelationLabel": "Tu relación con la persona reportada",
+    "reporterRelationPlaceholder": "Familiar, vecino, rescatista...",
+    "consent": "Acepto que esta información sea publicada para facilitar el reencuentro. Entiendo que los datos serán tratados con confidencialidad.",
+    "submit": "Enviar reporte",
+    "successTitle": "Tu reporte fue enviado",
+    "successMessage": "Te contactaremos si hay coincidencias."
+  },
+  "search": {
+    "title": "Buscar personas o mascotas",
+    "placeholder": "Describe a la persona que buscas...",
+    "hint": "Usa lenguaje natural. Ej: 'hombre mayor con lentes en Caracas'",
+    "voice": "Búsqueda por voz",
+    "submit": "Buscar",
+    "filtersCategory": "Categoría",
+    "filtersStatus": "Estado",
+    "filterAll": "Todos",
+    "filterAdults": "Adultos",
+    "filterElders": "Adultos mayores",
+    "filterMinors": "Menores",
+    "filterPets": "Mascotas",
+    "resultsCount": "resultado(s)",
+    "noResults": "No se encontraron casos con esos criterios.",
+    "minorTitle": "Menor de edad"
+  },
+  "detail": {
+    "notFoundTitle": "Caso no encontrado",
+    "notFoundMessage": "El caso que buscas no existe o fue retirado.",
+    "physicalDescription": "Descripción física",
+    "identifyingMarks": "Señas particulares",
+    "reportedBy": "Reportado por",
+    "contactReporter": "Contactar reportante",
+    "contactReporterInfo": "Número de contacto del reportante",
+    "shareCase": "Compartir caso",
+    "shareCopied": "Enlace copiado al portapapeles",
+    "minorBannerTitle": "Información de un menor de edad",
+    "minorBannerMessage": "Esta ficha contiene información de un menor de edad. Para ver los datos de contacto del reportante, debes verificar tu identidad.",
+    "minorForm": {
+      "firstName": "Tu nombre completo",
+      "lastName": "Tu apellido",
+      "idNumber": "Tu número de identificación",
+      "email": "Tu correo electrónico",
+      "submit": "Solicitar acceso",
+      "successMessage": "Hemos recibido tu solicitud. Serás contactado/a por nuestro equipo en las próximas horas."
+    }
+  },
+  "library": {
+    "title": "Biblioteca de recursos",
+    "subtitle": "Información verificada para ayudarte durante la emergencia.",
+    "tabSearcher": "Para quien busca",
+    "tabReported": "Para quien fue reportado",
+    "active": "Activo",
+    "inactive": "Inactivo",
+    "address": "Dirección",
+    "contact": "Contacto",
+    "emptySection": "No hay recursos disponibles en esta categoría."
+  }
+}
