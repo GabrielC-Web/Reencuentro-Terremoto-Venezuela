@@ -7,7 +7,8 @@
     "home": "Inicio",
     "search": "Buscar",
     "report": "Reportar",
-    "library": "Biblioteca"
+    "library": "Biblioteca",
+    "profile": "Perfil"
   },
   "common": {
     "back": "Volver",
@@ -143,5 +144,19 @@
     "address": "Dirección",
     "contact": "Contacto",
     "emptySection": "No hay recursos disponibles en esta categoría."
+  },
+  "profile": {
+    "title": "Mi perfil",
+    "auth": {
+      "title": "Inicia sesión para ver tu perfil",
+      "message": "Para acceder a tu perfil y a tus reportes necesitas iniciar sesión."
+    },
+    "accountType": "Cuenta verificada",
+    "memberSince": "Miembro desde",
+    "myReports": "Mis reportes",
+    "myReportsSubtitle": "Casos que has registrado en la plataforma.",
+    "noReports": "Aún no has reportado ningún caso.",
+    "newReport": "Reportar un caso",
+    "signOut": "Cerrar sesión"
   }
 }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Search, Plus, BookOpen, type LucideIcon } from "lucide-react";
+import { Home, Search, Plus, BookOpen, User, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { dict } from "@/lib/i18n/config";
 
@@ -13,11 +13,14 @@ interface NavItem {
   highlight?: boolean;
 }
 
+// Order matters: "Reportar" sits at the center index so its highlighted button
+// stays horizontally centered on the mobile bottom bar (2 items on each side).
 const items: NavItem[] = [
   { href: "/", label: dict.nav.home, icon: Home },
   { href: "/buscar", label: dict.nav.search, icon: Search },
   { href: "/reportar", label: dict.nav.report, icon: Plus, highlight: true },
   { href: "/biblioteca", label: dict.nav.library, icon: BookOpen },
+  { href: "/perfil", label: dict.nav.profile, icon: User },
 ];
 
 function isActive(pathname: string, href: string): boolean {

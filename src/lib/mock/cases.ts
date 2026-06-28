@@ -215,6 +215,43 @@ export const cases: Case[] = [
     reportedAt: "2026-06-20",
     isMinor: false,
   },
+
+  // ── Reported by the mock signed-in user (see lib/mock/user.ts) ──────────
+  // These give the profile's "Mis reportes" section content to display.
+  {
+    id: "RVZ-4950",
+    category: "adult",
+    status: "searching",
+    name: "Andrés Martínez Salas",
+    approximateAge: "45 años",
+    lastSeenLocation: "Caracas, sector Los Palos Grandes",
+    approximateDate: "2026-06-18",
+    description:
+      "Hombre de estatura media, cabello negro con canas, contextura delgada. Vestía camisa azul y pantalón de vestir gris.",
+    identifyingMarks: "Cicatriz pequeña sobre la ceja derecha.",
+    photo: undefined,
+    reporterName: "Karla Martínez",
+    reporterContact: "+58 414 555 7781",
+    reportedAt: "2026-06-19",
+    isMinor: false,
+  },
+  {
+    id: "RVZ-4951",
+    category: "pet",
+    status: "found_alive",
+    name: "Canela",
+    approximateAge: "4 años",
+    lastSeenLocation: "Caracas, sector Los Palos Grandes",
+    approximateDate: "2026-06-19",
+    description:
+      "Perra mestiza color canela, tamaño mediano, muy juguetona. Llevaba collar verde con placa.",
+    identifyingMarks: "Mancha blanca en la pata delantera derecha.",
+    photo: undefined,
+    reporterName: "Karla Martínez",
+    reporterContact: "+58 414 555 7781",
+    reportedAt: "2026-06-20",
+    isMinor: false,
+  },
 ];
 
 /** Find a single case by its public id (e.g. "RVZ-4587"). */
@@ -227,4 +264,16 @@ export function getRecentCases(count = 4): Case[] {
   return [...cases]
     .sort((a, b) => b.reportedAt.localeCompare(a.reportedAt))
     .slice(0, count);
+}
+
+/**
+ * Cases reported by a given person, most recent first.
+ *
+ * TODO(auth): this matches on `reporterName` as a mock stand-in. The real
+ * implementation should query by the authenticated user's id, not their name.
+ */
+export function getCasesByReporter(reporterName: string): Case[] {
+  return cases
+    .filter((c) => c.reporterName === reporterName)
+    .sort((a, b) => b.reportedAt.localeCompare(a.reportedAt));
 }

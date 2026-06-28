@@ -7,10 +7,8 @@ import TopBar from "@/components/layout/TopBar";
 import AuthGate from "@/components/reportar/AuthGate";
 import ReportForm from "@/components/reportar/ReportForm";
 import Badge from "@/components/ui/Badge";
+import { MOCK_USER } from "@/lib/mock/user";
 import { dict } from "@/lib/i18n/config";
-
-// Mock logged-in user used by the wired auth flow.
-const MOCK_USER = "Karla Martínez";
 
 export default function ReportPage() {
   const router = useRouter();
@@ -21,7 +19,7 @@ export default function ReportPage() {
       <>
         <TopBar title={dict.report.title} showBack />
         <AuthGate
-          onLogin={() => setUser(MOCK_USER)}
+          onLogin={() => setUser(MOCK_USER.name)}
           onCancel={() => router.push("/")}
         />
       </>
